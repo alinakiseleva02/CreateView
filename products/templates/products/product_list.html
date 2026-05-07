@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Список</title>
+</head>
+<body>
+    <h1>Товары</h1>
+    <a href="{% url 'products:product-create' %}">Создать товар</a>
+    
+    <hr>
+    
+    {% if products %}
+        <ul>
+            {% for product in products %}
+                <li>
+                    <strong>{{ product.name }}</strong> - 
+                    {{ product.price }} руб.<br>
+                    Производитель: {{ product.manufacturer.name }}<br>
+                    Страна: {{ product.manufacturer.country }}
+                    [<a href="{% url 'products:product-update' product.pk %}">Редактировать</a>]
+                </li>
+                <br>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>Нет товаров</p>
+    {% endif %}
+</body>
+</html>
